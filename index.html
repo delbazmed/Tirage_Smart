@@ -421,7 +421,7 @@ html[data-theme=dark] .py.y{color:#4ade80}html[data-theme=dark] .py.n{color:#fb7
 
 <script>
 'use strict';
-const APP={name:'Tirage_Smart',ver:'1.9.0',date:'2026-12-05',dev:'Delbaz Mohammed · Delbaz _EPS'};
+const APP={name:'Tirage_Smart',ver:'1.9.1',date:'2026-12-05',dev:'Delbaz Mohammed · Delbaz _EPS'};
 /* ================= i18n ================= */
 const I18N={
 ar:{app:'قرعة ذكية',tabList:'القائمة',tabDraw:'القرعة',tabHist:'السجل',tabSet:'الإعدادات',tabPay:'التسديد',pyTitle:'التسديد',pyNewList:'+ قائمة جديدة',pyEmpty:'لا توجد قوائم تسديد. أنشئ قائمة لمتابعة من سدّد ومن لم يسدّد.',pyYear:'رحلة نهاية السنة',pyTerm:'رحلة نهاية الفصل',pySub:'اشتراك',pyOther:'نوع آخر…',pyOtherName:'اسم النوع',pyListName:'اسم القائمة',pyType:'النوع',pyAmtEach:'المبلغ لكل فرد (دج)',pyImport:'استيراد الأشخاص من القائمة الحالية',pyDA:'دج',pyAmt:'المبلغ',pyPaid:'المدفوع',pyPaidAmt:'المبلغ المدفوع',pyStatus:'التسديد',pyYes:'نعم',pyPart:'جزئي',pyNo:'لا',pyAll:'الكل',pyCollected:'المحصَّل',pyRemain:'المتبقي',pyDue:'المبلغ المطلوب',pyDate:'تاريخ التسديد',pyTotal:'المجموع',pyAddP:'+ شخص',pyImpBtn:'استيراد من القائمة',pyUnpaid:'غير المسدّدين',pyAddNames:'الأسماء (اسم في كل سطر)',pyDelP:'حذف الشخص',pyDelL:'حذف القائمة',pyEditL:'تعديل',pyNeedName:'أدخل اسماً',pyNothing:'لا توجد أسماء جديدة للاستيراد',pyAdded:'تمت إضافة',pyNoRows:'لا يوجد أشخاص',uPay:'تعديل التسديد',
@@ -479,6 +479,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LS='tirage_smart_v1';
 const def=()=>({lang:'ar',theme:'auto',people:[],lists:{},curList:'',drawn:[],history:[],effect:'slot',sound:true,vibe:true,speak:true,rate:0.95,mode:'winner',count:1,noRepeat:false,gType:'num',gVal:2,tab:'list',gf:'all',roles:'',bG:false,bL:false,gExe:false,gAbs:false,seenVer:'',rl:[],sl:[],places:[],plRot:false,dt:{on:false,start:'',time:'',mode:'days',n:1,skip:[5,6],wd:[6],hf:false,hol:[]},dtSpeak:false,rDur:0,gTeams:false,gCap:false,rAll:false,rExe:false,rAbs:false,hdr:{teacher:'',school:'',season:'',supervisor:'',director:''}});
 const CHANGELOG=[
+ {v:'1.9.1',d:'2026-12-05',ar:['إصلاح: الأرقام الكبيرة (مثل 4 000) كانت تظهر مقلوبة في PDF'],fr:['Correctif : les grands nombres (ex. 4 000) s’affichaient inversés dans le PDF']},
  {v:'1.9.0',d:'2026-12-05',ar:['تبويب جديد «التسديد»: عدة قوائم بنوع (رحلة نهاية السنة، رحلة نهاية الفصل، اشتراك، أو نوع تكتبه) ومبلغ لكل فرد','جدول: # · اللقب والاسم · المدفوع / المبلغ · التسديد (نعم / جزئي / لا) مع ضغطة واحدة للتبديل ونافذة لإدخال المبلغ المدفوع الجزئي وتاريخه','ملخص المحصَّل والمتبقي، وفلتر الكل / نعم / جزئي / لا','إضافة وتعديل وحذف القوائم والأشخاص، واستيراد الأسماء من القائمة الحالية','PDF في صفحة واحدة بالمجموع، ونسخ الجدول، ونسخ قائمة غير المسدّدين مع المتبقي','التراجع متاح لكل تعديل، والقوائم ضمن النسخة الاحتياطية للسجل'],fr:['Nouvel onglet « Paiements » : plusieurs listes avec un type (sortie de fin d’année, de fin de trimestre, cotisation ou type libre) et un montant par personne','Tableau : # · Nom · Payé / Montant · Paiement (Oui / Partiel / Non), bascule d’un geste et fenêtre pour saisir le montant partiel et la date','Résumé encaissé / reste et filtre Tous / Oui / Partiel / Non','Ajout, modification et suppression des listes et des personnes, import des noms de la liste actuelle','PDF sur une page avec total, copie du tableau et copie des non-payés avec le reste dû','Annulation possible pour chaque modification ; listes incluses dans la sauvegarde de l’historique']},
  {v:'1.8.0',d:'2026-11-19',ar:['زر «تعديل الترتيب»: غيّر ترتيب الأسماء بالسحب ⠿ أو الأسهم ↑ ↓ أو بالضغط على اسمين لتبديلهما، والتواريخ مثبتة في أماكنها والمكان يتبع الشخص','الأفواج: انقل شخصاً إلى فوج آخر أو بدّله مع شخص، والتاريخ يبقى لكل فوج','شارة «معدّلة» على القرعة التي غُيّر ترتيبها، والتعديل قابل للتراجع','السجل: حفظ حتى 500 قرعة، فتح أي قرعة أو طباعتها PDF، إعادة تسميتها، وتصدير السجل/استيراده كنسخة احتياطية'],fr:['Bouton « Modifier l’ordre » : réorganisez les noms par glisser ⠿, flèches ↑ ↓ ou en touchant deux noms pour les échanger ; les dates restent en place et le lieu suit la personne','Groupes : déplacez une personne vers un autre groupe ou échangez deux personnes ; la date reste celle du groupe','Badge « Modifié » sur un tirage dont l’ordre a changé, modification annulable','Historique : jusqu’à 500 tirages, ouvrir ou imprimer en PDF, renommer, exporter/importer en sauvegarde']},
  {v:'1.7.0',d:'2026-11-09',ar:['النتائج في جداول بعناوين أعمدة: # · اللقب والاسم · المكان · التاريخ (تظهر الأعمدة المفعّلة فقط) في الشاشة والعرض الكبير وPDF','الأفواج: جدول صغير داخل كل فوج (# · اللقب والاسم · المكان) والتاريخ في ترويسته','PDF: جدول بصف عناوين داكن في صفحة واحدة، وعند الأعداد الكبيرة جدولان متجاوران','النسخ: نص مفصول بعلامات جدولة بسطر عناوين، يُلصق في Excel بأعمدة منفصلة'],fr:['Résultats en tableaux avec en-têtes : # · Nom et prénom · Lieu · Date (seules les colonnes activées) à l’écran, en grand format et en PDF','Groupes : petit tableau dans chaque groupe (# · Nom · Lieu), date dans l’en-tête','PDF : tableau à en-tête sombre sur une page ; deux tableaux côte à côte pour les grands effectifs','Copie : texte tabulé avec ligne d’en-têtes, collable dans Excel en colonnes']},
@@ -1370,8 +1371,8 @@ const PYT=()=>({year:t('pyYear'),term:t('pyTerm'),sub:t('pySub')});
 const payTy=l=>l.ty==='other'?(l.tl||t('pyOther').replace('…','')):(PYT()[l.ty]||'');
 const PSL={y:'pyYes',p:'pyPart',n:'pyNo'};
 const pst=p=>(Number(p.a)>0&&Number(p.p)>=Number(p.a))?'y':(Number(p.p)>0?'p':'n');
-const money=n=>{n=Math.round((Number(n)||0)*100)/100;const q=String(Math.abs(n)).split('.');return(n<0?'-':'')+q[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(q[1]?'.'+q[1]:'')};
-const payCur=()=>S.pay.find(l=>l.id===S.payCur);
+const money=n=>{n=Math.round((Number(n)||0)*100)/100;const q=String(Math.abs(n)).split('.');return(n<0?'-':'')+q[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+(q[1]?'.'+q[1]:'')};
+window.moneyFmt=money;const payCur=()=>S.pay.find(l=>l.id===S.payCur);
 function payStats(l){const s={y:0,p:0,n:0,due:0,got:0,rem:0};l.ppl.forEach(p=>{s[pst(p)]++;s.due+=Number(p.a)||0;s.got+=Number(p.p)||0;s.rem+=Math.max(0,(Number(p.a)||0)-(Number(p.p)||0))});return s}
 function renderPay(){
   const el=$('#payBody');if(!el)return;const l=payCur(),DA=t('pyDA');
@@ -1406,12 +1407,12 @@ function openPP(){const X=PPS,k=pst({a:X.a,p:X.p}),rem=Math.max(0,(Number(X.a)||
   <div class="lbl">${t('pyPaidAmt')} (${t('pyDA')})</div><input id="ppP" type="number" inputmode="decimal" min="0" value="${esc(X.p)}"><div class="prem">${t('pyRemain')}: ${money(rem)} ${t('pyDA')}</div>
   <div class="lbl">${t('pyDate')}</div><input id="ppD" type="date" value="${esc(X.d)}">
   <div class="acts"><button class="btn pri" data-a="ppsave">${t('save')}</button><button class="btn dng" data-a="ppdel">${t('pyDelP')}</button><button class="btn" data-a="close">${t('cancel')}</button></div>`)}
-function payEntry(l){
-  const st=payStats(l),cols=[{k:'n',l:'#'},{k:'nm',l:t('colName')},{k:'amt',l:t('pyAmt')},{k:'pd',l:t('pyPaid')},{k:'st',l:t('pyStatus')}];
+function payEntry(l,raw){
+  const money=raw?(n=>String(Math.round((Number(n)||0)*100)/100)):window.moneyFmt,st=payStats(l),cols=[{k:'n',l:'#'},{k:'nm',l:t('colName')},{k:'amt',l:t('pyAmt')},{k:'pd',l:t('pyPaid')},{k:'st',l:t('pyStatus')}];
   const rows=l.ppl.map((p,i)=>[String(i+1),p.n,money(p.a),money(p.p),t(PSL[pst(p)])]);
   rows.push(['',t('pyTotal'),money(st.due),money(st.got),`${st.y}/${l.ppl.length}`]);
   return{ts:Date.now(),mode:'pay',title:`${l.n} — ${payTy(l)}`,blocks:[{items:rows.map(r=>r[1]),custom:{cols,rows}}]}}
-function payTSV(l){const e=payEntry(l),T=e.blocks[0].custom;return [e.title,'',T.cols.map(c=>c.l).join('\t'),...T.rows.map(r=>r.join('\t'))].join('\n')}
+function payTSV(l){const e=payEntry(l,true),T=e.blocks[0].custom;return [e.title,'',T.cols.map(c=>c.l).join('\t'),...T.rows.map(r=>r.join('\t'))].join('\n')}
 function payUnpaidTxt(l){const DA=t('pyDA'),L=l.ppl.filter(p=>pst(p)!=='y'),tot=L.reduce((a,p)=>a+Math.max(0,(Number(p.a)||0)-(Number(p.p)||0)),0);
   return [`${l.n} — ${t('pyUnpaid')}`,'',...L.map((p,i)=>`${i+1}. ${p.n}\t${money(Math.max(0,(Number(p.a)||0)-(Number(p.p)||0)))} ${DA}`),'',`${t('pyTotal')}: ${money(tot)} ${DA}`].join('\n')}
 
