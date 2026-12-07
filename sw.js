@@ -1,4 +1,4 @@
-const CACHE = 'tirage-smart-v16';
+const CACHE = 'tirage-smart-v17';
 // Core shell, fonts and import libraries are precached. OCR files (libs/tesseract/*) are cached on first use.
 const SHELL = [
   './', './index.html', './manifest.webmanifest',

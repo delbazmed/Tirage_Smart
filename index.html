@@ -337,6 +337,13 @@ html[data-tb=modern] table.tb tr.ry td:first-child{border-inline-start-color:var
 .swb{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;color:#fff;font:700 14px var(--font);padding:0;line-height:1}
 .swr input[type=color]{width:34px;height:34px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
 .fchips .chip{font-size:15px}
+.py.e{background:var(--ce,#8b5cf6);color:var(--cet,#fff)}
+.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}.sub.lt{color:var(--no)}
+html[data-tb] table.tb tr.re td{background:color-mix(in srgb,var(--ce) 14%,var(--card))}
+html[data-tb=modern] table.tb tr.re td:first-child{border-inline-start-color:var(--ce)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}.plist{border:1px solid var(--line);border-radius:12px;margin-bottom:6px}.plist .prow:last-child{border-bottom:0}
+.padd{display:flex;gap:6px;margin:8px 0;align-items:center}.padd input{flex:1;min-width:0;width:auto!important}
+.srow{display:flex;gap:8px;margin-bottom:8px;align-items:center}.srow input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -465,10 +472,10 @@ html[data-tb=modern] table.tb tr.ry td:first-child{border-inline-start-color:var
 
 <script>
 'use strict';
-const APP={name:'Tirage_Smart',ver:'1.10.0',date:'2026-12-05',dev:'Delbaz Mohammed · Delbaz _EPS'};
+const APP={name:'Tirage_Smart',ver:'1.11.0',date:'2026-12-07',dev:'Delbaz Mohammed · Delbaz _EPS'};
 /* ================= i18n ================= */
 const I18N={
-ar:{app:'قرعة ذكية',tabList:'القائمة',tabDraw:'القرعة',tabHist:'السجل',tabSet:'الإعدادات',setTables:'مظهر الجداول وملفات PDF',tbStyle:'التصميم',tbFont:'الخط',tbPaid:'لون المسدّدين (نعم)',tbPart:'لون الجزئي',tbOfficial:'رسمي',tbModern:'عصري',tbGrid:'شبكة',tbColor:'ملوّن',pyDefault:'افتراضي',tbOther:'لون آخر',tabPay:'التسديد',pyTitle:'التسديد',pyNewList:'+ قائمة جديدة',pyEmpty:'لا توجد قوائم تسديد. أنشئ قائمة لمتابعة من سدّد ومن لم يسدّد.',pyYear:'رحلة نهاية السنة',pyTerm:'رحلة نهاية الفصل',pySub:'اشتراك',pyOther:'نوع آخر…',pyOtherName:'اسم النوع',pyListName:'اسم القائمة',pyType:'النوع',pyAmtEach:'المبلغ لكل فرد (دج)',pyImport:'استيراد الأشخاص من القائمة الحالية',pyDA:'دج',pyAmt:'المبلغ',pyPaid:'المدفوع',pyPaidAmt:'المبلغ المدفوع',pyStatus:'التسديد',pyYes:'نعم',pyPart:'جزئي',pyNo:'لا',pyAll:'الكل',pyCollected:'المحصَّل',pyRemain:'المتبقي',pyDue:'المبلغ المطلوب',pyDate:'تاريخ التسديد',pyTotal:'المجموع',pyAddP:'+ شخص',pyImpBtn:'استيراد من القائمة',pyUnpaid:'غير المسدّدين',pyAddNames:'الأسماء (اسم في كل سطر)',pyDelP:'حذف الشخص',pyDelL:'حذف القائمة',pyEditL:'تعديل',pyNeedName:'أدخل اسماً',pyNothing:'لا توجد أسماء جديدة للاستيراد',pyAdded:'تمت إضافة',pyNoRows:'لا يوجد أشخاص',uPay:'تعديل التسديد',
+ar:{app:'قرعة ذكية',tabList:'القائمة',tabDraw:'القرعة',tabHist:'السجل',tabSet:'الإعدادات',pyEx:'معفى',pyLate:'متأخر',pyPays:'الدفعات',pyPay:'دفعة',pyNeedAmt:'أدخل مبلغاً',pyNote:'ملاحظة / سبب الإعفاء',pyDl:'آخر أجل',pyIn:'بعد',pyDays:'يوماً',pyLateSince:'متأخر منذ',pyToday:'اليوم',pySearch:'بحث بالاسم',pySort:'ترتيب',pySo_idx:'الأصلي',pySo_name:'الاسم',pySo_status:'الحالة',pySo_rem:'المتبقي',pyExp:'المصاريف',pyExpName:'البند',pyAddExp:'إضافة بند',pyBalance:'الرصيد',pyExpTot:'مجموع المصاريف',pyReceipt:'وصل استلام مبلغ',pyRcvFrom:'استلمتُ من',pyOf:'من أصل',pyCopy:'نسخة',pyDup:'نسخ القائمة',pyDuped:'تم نسخ القائمة',pyPrintNote:'طباعة سبب الإعفاء في PDF',tbEx:'لون المعفى',pyRecBtn:'وصل PDF',pyReport:'PDF الحصيلة',pyCnt:'أشخاص',setTables:'مظهر الجداول وملفات PDF',tbStyle:'التصميم',tbFont:'الخط',tbPaid:'لون المسدّدين (نعم)',tbPart:'لون الجزئي',tbOfficial:'رسمي',tbModern:'عصري',tbGrid:'شبكة',tbColor:'ملوّن',pyDefault:'افتراضي',tbOther:'لون آخر',tabPay:'التسديد',pyTitle:'التسديد',pyNewList:'+ قائمة جديدة',pyEmpty:'لا توجد قوائم تسديد. أنشئ قائمة لمتابعة من سدّد ومن لم يسدّد.',pyYear:'رحلة نهاية السنة',pyTerm:'رحلة نهاية الفصل',pySub:'اشتراك',pyOther:'نوع آخر…',pyOtherName:'اسم النوع',pyListName:'اسم القائمة',pyType:'النوع',pyAmtEach:'المبلغ لكل فرد (دج)',pyImport:'استيراد الأشخاص من القائمة الحالية',pyDA:'دج',pyAmt:'المبلغ',pyPaid:'المدفوع',pyPaidAmt:'المبلغ المدفوع',pyStatus:'التسديد',pyYes:'نعم',pyPart:'جزئي',pyNo:'لا',pyAll:'الكل',pyCollected:'المحصَّل',pyRemain:'المتبقي',pyDue:'المبلغ المطلوب',pyDate:'تاريخ التسديد',pyTotal:'المجموع',pyAddP:'+ شخص',pyImpBtn:'استيراد من القائمة',pyUnpaid:'غير المسدّدين',pyAddNames:'الأسماء (اسم في كل سطر)',pyDelP:'حذف الشخص',pyDelL:'حذف القائمة',pyEditL:'تعديل',pyNeedName:'أدخل اسماً',pyNothing:'لا توجد أسماء جديدة للاستيراد',pyAdded:'تمت إضافة',pyNoRows:'لا يوجد أشخاص',uPay:'تعديل التسديد',
 curList:'القائمة الحالية',unnamed:'قائمة بدون اسم (غير محفوظة)',rename:'إعادة تسمية',newList:'قائمة جديدة',renamePrompt:'اسم القائمة الجديد',exists:'الاسم موجود مسبقاً',
 addNames:'إضافة أسماء',addPh:'اكتب أو الصق الأسماء (اسم كامل في كل سطر)',add:'إضافة',paste:'لصق',importFile:'استيراد ملف',importHint:'Excel · Word · PDF (حتى الممسوح) · صورة · TXT · أو مشاركة من الملاحظات',
 allPresent:'الكل حاضر',clearAll:'مسح الكل',noPeople:'القائمة فارغة',tapHint:'اضغط على الاسم للتعديل. ♂/♀ لتغيير الجنس، وزر الحالة يتنقل بين: حاضر ← غائب ← معفى من القرعة.',
@@ -489,7 +496,7 @@ delConfirm:'مسح كل البيانات؟',discardConfirm:'القائمة ال�
 edit:'تعديل التلميذ',fullName:'الاسم الكامل',gender:'الجنس',nd:'غير محدد',level:'المستوى',lvNone:'—',status:'الحالة',
 impTitle:'معاينة الاستيراد',impAdd:'إضافة للقائمة',impReplace:'استبدال القائمة',impNone:'لم يُعثر على أسماء في الملف',impFail:'تعذّرت قراءة الملف',impReading:'جارٍ قراءة الملف...',impOcr:'جارٍ التعرف على النص (قد يستغرق دقيقة)...',impDup:'مكرر مستبعد',impSel:'محدد',docOld:'صيغة .doc القديمة غير مدعومة، احفظ الملف بصيغة .docx',pasteFail:'تعذّر الوصول للحافظة، الصق في الحقل مباشرة',added:'أُضيف',clipboard:'الحافظة',
 setAppearance:'المظهر',thAuto:'تلقائي',thLight:'نهاري',thDark:'ليلي',setSound:'الصوت والنطق',setHdr:'ترويسة وثائق PDF',hdrTeacher:'الأستاذ',hdrSchool:'المؤسسة',hdrSeason:'الموسم الدراسي',hdrSup:'الناظر',hdrDir:'المدير',hdrNote:'تظهر هذه المعلومات في أعلى ملف PDF، وتحت النتيجة خانات التوقيع (الأستاذ، الناظر، المدير).',setAbout:'حول التطبيق',aboutDev:'المطور',aboutVer:'النسخة',aboutDate:'تاريخ الإصدار',whatsNew:'ما الجديد',dtLabel:'التواريخ',dtOn:'تحديد تواريخ',dtStart:'تاريخ البداية',dtTime:'الوقت (اختياري)',dtHours:'كل ساعات',dtDays:'كل أيام',dtWeeks:'كل أسابيع',dtWd:'يوم محدد',dtEvery:'كل',dtSkip:'تخطي هذه الأيام',dtOnDays:'الأيام المطلوبة (يتناوب التوزيع عليها)',dtSpeak:'نطق التاريخ مع الاسم',dtRedo:'إعادة حساب التواريخ',dtEdit:'تعديل التاريخ',dtClear:'حذف',dtSave:'حفظ',dtCal:'إضافة إلى تقويم الهاتف',dtApplies:'تُطبَّق التواريخ على الترتيب والأفواج والتناوب.',dtHour:'ساعة',dtDay:'يوم',dtWeek:'أسبوع',wdays:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],months:['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],atHour:'الساعة',mRot:'تناوب',stLabel:'الورشات / المحطات',addSt:'+ ورشة',stName:'اسم الورشة',rotDur:'مدة كل دورة (دقيقة، 0 = بدون)',rotHint:'عدد الأفواج = عدد الورشات، ويمرّ كل فوج على كل الورشات بالتناوب.',round:'الدورة',rotTitle:'تناوب الورشات',rotTable:'جدول التناوب',gTeams:'أسماء وألوان فرق',gCap:'قائد عشوائي لكل فوج',team:'الفريق',captain:'قائد',min:'د',needSt:'أضف ورشتين على الأقل',teamNames:['الأحمر','الأزرق','الأخضر','الأصفر','البرتقالي','البنفسجي','الوردي','التركوازي'],addRole:'+ دور جديد',roleName:'اسم الدور',pinBtn:'تعيين مباشر',direct:'مباشر',rAll:'وزّع الجميع على الأدوار (وإلا يبقى الباقون بدون دور)',rExe:'إشراك المعفى في الأدوار',rAbs:'إشراك الغائب في الأدوار',noRole:'بدون دور',pickPeople:'اختر المعيَّنين مباشرة لهذا الدور',done:'تم',download:'تحميل',print:'طباعة',closeB:'إغلاق',repub:'الجمهورية الجزائرية الديمقراطية الشعبية',minis:'وزارة التربية الوطنية',sigTitle:'الإمضاء',rolesHint:'حدّد عدد المقاعد لكل دور. المعيَّنون مباشرة يُستثنون من القرعة.',pinnedTo:'معيَّن في',wnTitle:'ما الجديد في النسخة',gotIt:'حسناً',updReady:'تحديث جديد جاهز',updNow:'تحديث الآن',curVer:'النسخة الحالية',olderVer:'النسخ السابقة',holTitle:'تخطي العطل',holHint:'أي موعد يقع في عطلة يُنقل إلى أقرب يوم متاح، وتتحرك المواعيد اللاحقة معه.',holFixed:'العطل الوطنية الثابتة',holFixedSub:'1 جانفي · 12 جانفي · 1 ماي · 5 جويلية · 1 نوفمبر (راجعها قبل الاعتماد)',holAdd:'+ إضافة عطلة',holName:'اسم العطلة (مثلاً: عطلة الشتاء)',holFrom:'من',holTo:'إلى',holiday:'عطلة',fixHol:['رأس السنة الميلادية','رأس السنة الأمازيغية','عيد العمال','عيد الاستقلال','ذكرى اندلاع الثورة'],undo:'تراجع',undone:'تم التراجع',nothingUndo:'لا شيء للتراجع عنه',dtToday:'اليوم',dtTomorrow:'غداً',dtPlusW:'+ أسبوع',dtPlusM:'+ شهر',dtNoTime:'بدون وقت',dtOnly:'هذا الموعد فقط',dtFollow:'هذا الموعد وما بعده',dtScope:'تطبيق التغيير على',dtPost:'تأجيل لأقرب يوم متاح',dtHolWarn:'هذا اليوم ضمن العطل',dtOffWarn:'هذا اليوم من الأيام المتخطاة',legHol:'عطلة',legOff:'يوم متخطّى',legUsed:'موعد آخر',noDate:'بدون تاريخ',rankOf:'الترتيب',icsTitle:'ملف التقويم جاهز',icsHow:'نُزّل الملف tirage-smart.ics. افتحه من إشعار التنزيل أو من مجلد «التنزيلات» ثم اختر تطبيق «التقويم» لإضافة الأحداث.',uClear:'تم مسح القائمة',uList:'تم حذف القائمة المحفوظة',uHist:'تم مسح السجل',uHdel:'تم حذف العنصر',uDrawn:'تم تصفير المسحوبين',uDt:'تم تعديل التاريخ',uRedo:'أُعيد حساب التواريخ',uNew:'قائمة جديدة',uPerson:'تم حذف الشخص',uImp:'تم استبدال القائمة',uHol:'تم حذف العطلة',uDraw:'نتيجة القرعة',colName:'اللقب والاسم',editOrder:'تعديل الترتيب',editDone:'تم',editBanner:'وضع تعديل الترتيب · التواريخ مثبتة في أماكنها',editHint:'اضغط اسماً ثم اسماً آخر للتبديل، أو استعمل ↑ ↓ أو اسحب ⠿',gHint:'اختر شخصاً ثم فوجاً لنقله، أو شخصاً آخر للتبديل',gMoveHere:'نقل إلى هنا',edited:'معدّلة',uMove:'تم تغيير الترتيب',hOpen:'فتح',hRename:'إعادة تسمية',hExport:'تصدير السجل',hImport:'استيراد',hShow:'عرض التفاصيل',renameT:'اسم القرعة',hImported:'تم استيراد',hBad:'ملف غير صالح',hItems:'اسماً',colRole:'الدور',colDate:'التاريخ',plTitle:'الأماكن',plRot:'تناوب الأمكنة في القرعة',plHint:'واحد من كل مكان بالدور (عشوائي داخل كل مكان). يظهر المكان في التقارير.',plName:'اسم المكان (مثلاً: أربوات)',plAdd:'+ مكان',plAssign:'تعيين',plNone:'بدون مكان',plPick:'اختر الأشخاص المقيمين في هذا المكان',plAll:'تحديد الكل',plNoCnt:'شخص',uPlace:'تم حذف المكان',uPlAs:'تم تعيين المكان',place:'المكان'},
-fr:{app:'Tirage Smart',tabList:'Liste',tabDraw:'Tirage',tabHist:'Historique',tabSet:'Réglages',setTables:'Apparence des tableaux et PDF',tbStyle:'Style',tbFont:'Police',tbPaid:'Couleur des payés (Oui)',tbPart:'Couleur du partiel',tbOfficial:'Officiel',tbModern:'Moderne',tbGrid:'Grille',tbColor:'Coloré',pyDefault:'Par défaut',tbOther:'Autre couleur',tabPay:'Paiements',pyTitle:'Paiements',pyNewList:'+ Nouvelle liste',pyEmpty:'Aucune liste de paiement. Créez-en une pour suivre qui a payé.',pyYear:'Sortie de fin d’année',pyTerm:'Sortie de fin de trimestre',pySub:'Cotisation',pyOther:'Autre…',pyOtherName:'Nom du type',pyListName:'Nom de la liste',pyType:'Type',pyAmtEach:'Montant par personne (DA)',pyImport:'Importer les personnes de la liste actuelle',pyDA:'DA',pyAmt:'Montant',pyPaid:'Payé',pyPaidAmt:'Montant payé',pyStatus:'Paiement',pyYes:'Oui',pyPart:'Partiel',pyNo:'Non',pyAll:'Tous',pyCollected:'Encaissé',pyRemain:'Reste',pyDue:'Montant dû',pyDate:'Date de paiement',pyTotal:'Total',pyAddP:'+ Personne',pyImpBtn:'Importer de la liste',pyUnpaid:'Non payés',pyAddNames:'Noms (un par ligne)',pyDelP:'Supprimer la personne',pyDelL:'Supprimer la liste',pyEditL:'Modifier',pyNeedName:'Saisissez un nom',pyNothing:'Aucun nouveau nom à importer',pyAdded:'Ajoutés',pyNoRows:'Aucune personne',uPay:'Modification du paiement',
+fr:{app:'Tirage Smart',tabList:'Liste',tabDraw:'Tirage',tabHist:'Historique',tabSet:'Réglages',pyEx:'Exonéré',pyLate:'En retard',pyPays:'Versements',pyPay:'versement',pyNeedAmt:'Saisissez un montant',pyNote:'Note / motif d’exonération',pyDl:'Échéance',pyIn:'dans',pyDays:'jours',pyLateSince:'en retard de',pyToday:'aujourd’hui',pySearch:'Rechercher un nom',pySort:'Tri',pySo_idx:'Original',pySo_name:'Nom',pySo_status:'Statut',pySo_rem:'Reste',pyExp:'Dépenses',pyExpName:'Libellé',pyAddExp:'Ajouter une dépense',pyBalance:'Solde',pyExpTot:'Total des dépenses',pyReceipt:'Reçu de paiement',pyRcvFrom:'Reçu de',pyOf:'sur',pyCopy:'copie',pyDup:'Dupliquer la liste',pyDuped:'Liste dupliquée',pyPrintNote:'Imprimer le motif dans le PDF',tbEx:'Couleur des exonérés',pyRecBtn:'Reçu PDF',pyReport:'Bilan PDF',pyCnt:'personnes',setTables:'Apparence des tableaux et PDF',tbStyle:'Style',tbFont:'Police',tbPaid:'Couleur des payés (Oui)',tbPart:'Couleur du partiel',tbOfficial:'Officiel',tbModern:'Moderne',tbGrid:'Grille',tbColor:'Coloré',pyDefault:'Par défaut',tbOther:'Autre couleur',tabPay:'Paiements',pyTitle:'Paiements',pyNewList:'+ Nouvelle liste',pyEmpty:'Aucune liste de paiement. Créez-en une pour suivre qui a payé.',pyYear:'Sortie de fin d’année',pyTerm:'Sortie de fin de trimestre',pySub:'Cotisation',pyOther:'Autre…',pyOtherName:'Nom du type',pyListName:'Nom de la liste',pyType:'Type',pyAmtEach:'Montant par personne (DA)',pyImport:'Importer les personnes de la liste actuelle',pyDA:'DA',pyAmt:'Montant',pyPaid:'Payé',pyPaidAmt:'Montant payé',pyStatus:'Paiement',pyYes:'Oui',pyPart:'Partiel',pyNo:'Non',pyAll:'Tous',pyCollected:'Encaissé',pyRemain:'Reste',pyDue:'Montant dû',pyDate:'Date de paiement',pyTotal:'Total',pyAddP:'+ Personne',pyImpBtn:'Importer de la liste',pyUnpaid:'Non payés',pyAddNames:'Noms (un par ligne)',pyDelP:'Supprimer la personne',pyDelL:'Supprimer la liste',pyEditL:'Modifier',pyNeedName:'Saisissez un nom',pyNothing:'Aucun nouveau nom à importer',pyAdded:'Ajoutés',pyNoRows:'Aucune personne',uPay:'Modification du paiement',
 curList:'Liste actuelle',unnamed:'Liste sans nom (non enregistrée)',rename:'Renommer',newList:'Nouvelle liste',renamePrompt:'Nouveau nom de la liste',exists:'Ce nom existe déjà',
 addNames:'Ajouter des noms',addPh:'Saisir ou coller les noms (nom complet par ligne)',add:'Ajouter',paste:'Coller',importFile:'Importer un fichier',importHint:'Excel · Word · PDF (même scanné) · Image · TXT · ou partage depuis Notes',
 allPresent:'Tous présents',clearAll:'Tout effacer',noPeople:'La liste est vide',tapHint:'Touchez un nom pour le modifier. ♂/♀ pour le sexe ; le bouton d’état alterne : présent ← absent ← dispensé du tirage.',
@@ -523,6 +530,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LS='tirage_smart_v1';
 const def=()=>({lang:'ar',theme:'auto',people:[],lists:{},curList:'',drawn:[],history:[],effect:'slot',sound:true,vibe:true,speak:true,rate:0.95,mode:'winner',count:1,noRepeat:false,gType:'num',gVal:2,tab:'list',gf:'all',roles:'',bG:false,bL:false,gExe:false,gAbs:false,seenVer:'',rl:[],sl:[],places:[],plRot:false,dt:{on:false,start:'',time:'',mode:'days',n:1,skip:[5,6],wd:[6],hf:false,hol:[]},dtSpeak:false,rDur:0,gTeams:false,gCap:false,rAll:false,rExe:false,rAbs:false,hdr:{teacher:'',school:'',season:'',supervisor:'',director:''}});
 const CHANGELOG=[
+ {v:'1.11.0',d:'2026-12-07',ar:['التسديد: حالة جديدة «معفى» لا تدخل في المطلوب ولا المتبقي، مع ملاحظة اختيارية للسبب (لا تُطبع في PDF إلا بخيار) ولون يختاره المستخدم','دفعات متعددة بتاريخها لكل شخص: المدفوع يُجمع تلقائياً والحالة تُحسب منه','آخر أجل للقائمة مع عدّاد الأيام، وشارة «متأخر» وفلتر خاص ومتبقي كل متأخر','بحث بالاسم وترتيب (الأصلي / الاسم / الحالة / المتبقي)','وصل استلام PDF لكل شخص (الدفعات والمتبقي وتوقيع الأستاذ)','مصاريف القائمة والرصيد (المحصَّل − المصاريف) مع PDF الحصيلة','نسخ قائمة سابقة بنفس الأشخاص دون الدفعات'],fr:['Paiements : nouveau statut « Exonéré » exclu du dû et du reste, avec note facultative (non imprimée sauf option) et couleur au choix','Plusieurs versements datés par personne : le total payé et le statut sont calculés automatiquement','Échéance de la liste avec compte à rebours, pastille et filtre « En retard », reste dû par retardataire','Recherche par nom et tri (original / nom / statut / reste)','Reçu PDF par personne (versements, reste, signature)','Dépenses de la liste et solde (encaissé − dépenses) avec bilan PDF','Duplication d’une liste avec les mêmes personnes sans les versements']},
  {v:'1.10.0',d:'2026-12-05',ar:['مظهر الجداول وPDF من الإعدادات: أربعة تصاميم (رسمي، عصري، شبكة، ملوّن) والافتراضي «عصري»','ستة خطوط عربية تعمل بدون إنترنت والافتراضي Amiri، وتُطبَّق على الجداول وكل ملفات PDF','التسديد: تلوين صفوف المسدّدين والجزئي بلون يختاره المستخدم (الافتراضي أخضر)، عاماً من الإعدادات أو لكل قائمة على حدة','شارات «نعم / جزئي / لا» ملوّنة وصف المجموع في PDF'],fr:['Apparence des tableaux et PDF dans les réglages : quatre styles (officiel, moderne, grille, coloré), « moderne » par défaut','Six polices arabes hors ligne, Amiri par défaut, appliquées aux tableaux et à tous les PDF','Paiements : lignes payées et partielles colorées avec la couleur de votre choix (vert par défaut), globale ou par liste','Pastilles Oui / Partiel / Non colorées et ligne de total dans le PDF']},
  {v:'1.9.1',d:'2026-12-05',ar:['إصلاح: الأرقام الكبيرة (مثل 4 000) كانت تظهر مقلوبة في PDF'],fr:['Correctif : les grands nombres (ex. 4 000) s’affichaient inversés dans le PDF']},
  {v:'1.9.0',d:'2026-12-05',ar:['تبويب جديد «التسديد»: عدة قوائم بنوع (رحلة نهاية السنة، رحلة نهاية الفصل، اشتراك، أو نوع تكتبه) ومبلغ لكل فرد','جدول: # · اللقب والاسم · المدفوع / المبلغ · التسديد (نعم / جزئي / لا) مع ضغطة واحدة للتبديل ونافذة لإدخال المبلغ المدفوع الجزئي وتاريخه','ملخص المحصَّل والمتبقي، وفلتر الكل / نعم / جزئي / لا','إضافة وتعديل وحذف القوائم والأشخاص، واستيراد الأسماء من القائمة الحالية','PDF في صفحة واحدة بالمجموع، ونسخ الجدول، ونسخ قائمة غير المسدّدين مع المتبقي','التراجع متاح لكل تعديل، والقوائم ضمن النسخة الاحتياطية للسجل'],fr:['Nouvel onglet « Paiements » : plusieurs listes avec un type (sortie de fin d’année, de fin de trimestre, cotisation ou type libre) et un montant par personne','Tableau : # · Nom · Payé / Montant · Paiement (Oui / Partiel / Non), bascule d’un geste et fenêtre pour saisir le montant partiel et la date','Résumé encaissé / reste et filtre Tous / Oui / Partiel / Non','Ajout, modification et suppression des listes et des personnes, import des noms de la liste actuelle','PDF sur une page avec total, copie du tableau et copie des non-payés avec le reste dû','Annulation possible pour chaque modification ; listes incluses dans la sauvegarde de l’historique']},
@@ -540,7 +548,7 @@ const CHANGELOG=[
 ];
 const FRESH=(()=>{try{return !localStorage.getItem(LS)}catch(e){return true}})();
 let S=(()=>{try{return Object.assign(def(),JSON.parse(localStorage.getItem(LS))||{})}catch(e){return def()}})();
-if(!Array.isArray(S.rl))S.rl=[];if(!Array.isArray(S.sl))S.sl=[];if(!Array.isArray(S.places))S.places=[];if(!Array.isArray(S.pay))S.pay=[];S.tbl=Object.assign({st:'modern',font:'Amiri',paid:'#16a34a',part:'#f59e0b'},S.tbl||{});if(typeof S.payCur!=='string')S.payCur='';if(!S.payF)S.payF='all';S.dt=Object.assign({on:false,start:'',time:'',mode:'days',n:1,skip:[5,6],wd:[6],hf:false,hol:[]},S.dt||{});if(!Array.isArray(S.dt.hol))S.dt.hol=[];
+if(!Array.isArray(S.rl))S.rl=[];if(!Array.isArray(S.sl))S.sl=[];if(!Array.isArray(S.places))S.places=[];if(!Array.isArray(S.pay))S.pay=[];S.tbl=Object.assign({st:'modern',font:'Amiri',paid:'#16a34a',part:'#f59e0b',ex:'#8b5cf6'},S.tbl||{});if(!S.payS)S.payS='idx';if(typeof S.payCur!=='string')S.payCur='';if(!S.payF)S.payF='all';S.dt=Object.assign({on:false,start:'',time:'',mode:'days',n:1,skip:[5,6],wd:[6],hf:false,hol:[]},S.dt||{});if(!Array.isArray(S.dt.hol))S.dt.hol=[];
 if(!S.rl.length&&S.roles)S.roles.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(n=>S.rl.push({id:uid(),n,c:1,fx:[]}));
 S.hdr=Object.assign(def().hdr,S.hdr||{});
 (function migrate(){
@@ -1322,6 +1330,7 @@ async function makePDF(entry){
   text(entry.title,XS,top+34,`700 54px ${FONT}`,'#0b1220');
   text(new Date(entry.ts).toLocaleString(ar?'ar-DZ':'fr-FR'),XS,top+88,`400 25px ${FONT}`,'#64748b');
   g.fillStyle='#e2e8f0';g.fillRect(M,top+118,W-2*M,3);y=top+146;
+  if(entry.lines&&entry.lines.length){entry.lines.forEach((ln,li)=>{const bf=entry.bf&&li===0;fit(ln.replace(/\d[\d\u00A0.]*(?:[-\/:]\d+)*/g,m=>'\u2066'+m+'\u2069'),XS,y+20,W-2*M,bf?700:500,bf?34:29,'#0f172a');y+=bf?54:44});y+=16}
   const grp=entry.blocks.filter(b=>!b.rotb),avail=()=>BOT-SIGH-y;
   if(entry.rot){
     const st=entry.rot.st,n=st.length,cwid=(W-2*M)/(n+1),rh0=Math.min(58,Math.max(38,Math.floor(360/(grp.length+1))));
@@ -1351,13 +1360,13 @@ async function makePDF(entry){
       if(TS==='grid'){g.fillStyle='#475569';for(let k=0;k<=cols.length;k++)g.fillRect(BX(k)-.75,yt,1.5,hH);g.fillRect(xx,yt,ww,1.5)}
       let yy=yt+hh;
       for(let i=a;i<z;i++){
-        const t0=tn(i),tot=!!(cu&&cu.tones&&t0===null),col=t0==='y'?cu.cy:t0==='p'?cu.cp:null,zi=(i-a)%2,rH=TS==='color'?rh-8:rh-2,ry=TS==='color'?yy+3:yy;
+        const t0=tn(i),tot=!!(cu&&((cu.tones&&t0===null)||(cu.totalLast&&i===rows.length-1))),col=t0==='y'?cu.cy:t0==='p'?cu.cp:t0==='e'?cu.ce:null,zi=(i-a)%2,rH=TS==='color'?rh-8:rh-2,ry=TS==='color'?yy+3:yy;
         if(TS==='color')rr(xx,ry,ww,rH,'#f1f5f9');else{g.fillStyle=TS==='official'&&!zi?'#f1f5f3':'#ffffff';g.fillRect(xx,yy,ww,rh-2)}
         if(tot){g.fillStyle='#e8eef0';if(TS==='color')rr(xx,ry,ww,rH,'#e8eef0');else g.fillRect(xx,yy,ww,rh-2)}
         else if(col){const al=TS==='grid'?.26:TS==='official'?.22:TS==='color'?.24:.12;if(TS==='color')rr(xx,ry,ww,rH,hexA(col,al));else{g.fillStyle=hexA(col,al);g.fillRect(xx,yy,ww,rh-2)}}
-        if(TS==='modern'&&t0){g.fillStyle=col||'#cbd5e1';g.fillRect(ar?xx+ww-7:xx,yy,7,rh-2)}
+        if(TS==='modern'&&t0&&!tot){g.fillStyle=col||'#cbd5e1';g.fillRect(ar?xx+ww-7:xx,yy,7,rh-2)}
         cols.forEach((c,k)=>{const v=rows[i][k]||'',fs=Math.min(c.k==='dt'?24:28,Math.round(rh*.5)),wt=tot?700:500,tc='#0f172a';
-          if(c.k==='st'&&t0&&(TS==='modern'||TS==='color')){const pf=Math.max(15,fs-4);g.font=`700 ${pf}px ${FONT}`;const pw=Math.min(Wc(k)-10,g.measureText(v).width+34),ph=Math.min(rh-14,40),pcx=X(k)+Wc(k)/2;
+          if(c.k==='st'&&t0&&t0!==null&&(TS==='modern'||TS==='color')){const pf=Math.max(15,fs-4);g.font=`700 ${pf}px ${FONT}`;const pw=Math.min(Wc(k)-10,g.measureText(v).width+34),ph=Math.min(rh-14,40),pcx=X(k)+Wc(k)/2;
             pill(pcx-pw/2,yy+(rh-2-ph)/2+(TS==='color'?0:0),pw,ph,col||'#e2e8f0');fit(v,pcx,yy+rh/2-1,pw-8,700,pf,col?onCol(col):'#64748b','center')}
           else if(c.k==='n')fit(v,X(k)+Wc(k)/2,yy+rh/2,Wc(k)-8,700,fs,TS==='modern'?'#94a3b8':TS==='color'?ACC:'#16a34a','center');
           else if(CEN[c.k])fit(v,X(k)+Wc(k)/2,yy+rh/2,Wc(k)-8,(c.k==='st'||c.k==='pd'||tot)?700:wt,fs,tc,'center');
@@ -1408,7 +1417,7 @@ async function makePDF(entry){
   }
   /* signature boxes: teacher / supervisor / director */
   if(y+SIGH>BOT)newPage();
-  y+=26;text(t('sigTitle'),W/2,y,`700 30px ${FONT}`,'#0b1220','center');y+=58;const cw3=(W-2*M)/3,labs=[[t('hdrTeacher'),hd.teacher],[t('hdrSup'),hd.supervisor],[t('hdrDir'),hd.director]];
+  y+=26;text(t('sigTitle'),W/2,y,`700 30px ${FONT}`,'#0b1220','center');y+=58;const labs=entry.sigs||[[t('hdrTeacher'),hd.teacher],[t('hdrSup'),hd.supervisor],[t('hdrDir'),hd.director]],cw3=(W-2*M)/labs.length;
   labs.forEach(([l,v],k)=>{const cx=ar?W-M-cw3*k-cw3/2:M+cw3*k+cw3/2;
     text(l,cx,y,`700 26px ${FONT}`,'#0b1220','center');
     g.fillStyle='#94a3b8';g.fillRect(cx-cw3/2+30,y+110,cw3-60,2);
@@ -1437,63 +1446,108 @@ function applyTbl(){const r=document.documentElement,T=S.tbl;r.dataset.tb=T.st;r
 const swHTML=(cur,act)=>TPAL.map(c=>`<button class="swb" style="background:${c}" data-a="${act}" data-v="${c}" aria-label="${c}">${String(cur).toLowerCase()===c?'<span style="color:'+onCol(c)+'">✓</span>':''}</button>`).join('');
 function renderTblSet(){
   const el=$('#tblSet');if(!el)return;const T=S.tbl,cy=T.paid,cp=T.part;
-  const rows=[['بن عيسى كريم','4 000','y'],['حداد سارة','0','n'],['قاسمي أمينة','2 500','p']];
+  const rows=[['بن عيسى كريم','4 000','y'],['حداد سارة','0','n'],['قاسمي أمينة','2 500','p'],['مرابط يوسف','—','e']];
   el.innerHTML=`<div class="lbl" style="margin-top:0">${t('tbStyle')}</div><div class="seg">${segHTML([['official',t('tbOfficial')],['modern',t('tbModern')],['grid',t('tbGrid')],['color',t('tbColor')]],T.st,'tbst')}</div>
   <div class="lbl">${t('tbFont')}</div><div class="chips fchips">${TBF.map(f=>`<button class="chip ${T.font===f?'on':''}" style="font-family:'${f}','Readex Pro'" data-a="tbfont" data-v="${f}">${f}</button>`).join('')}</div>
   <div class="lbl">${t('tbPaid')}</div><div class="swr">${swHTML(cy,'tbpc')}<input type="color" value="${cy}" data-tbc="paid" aria-label="${t('tbOther')}"></div>
   <div class="lbl">${t('tbPart')}</div><div class="swr">${swHTML(cp,'tbpp')}<input type="color" value="${cp}" data-tbc="part" aria-label="${t('tbOther')}"></div>
-  <table class="tb" style="margin-top:12px;--cy:${cy};--cp:${cp}"><thead><tr><th class="n">#</th><th>${t('colName')}</th><th>${t('pyAmt')}</th><th>${t('pyStatus')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="r${r[2]}"><td class="n">${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td class="ps2"><button class="py ${r[2]}" style="--cy:${cy};--cyt:${onCol(cy)};--cp:${cp};--cpt:${onCol(cp)}">${t(PSL[r[2]])}</button></td></tr>`).join('')}</tbody></table>`}
+  <div class="lbl">${t('tbEx')}</div><div class="swr">${swHTML(T.ex,'tbpe')}<input type="color" value="${T.ex}" data-tbc="ex" aria-label="${t('tbOther')}"></div>
+  <table class="tb" style="margin-top:12px;--cy:${cy};--cp:${cp};--ce:${T.ex}"><thead><tr><th class="n">#</th><th>${t('colName')}</th><th>${t('pyAmt')}</th><th>${t('pyStatus')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="r${r[2]}"><td class="n">${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td class="ps2"><button class="py ${r[2]}" style="--cy:${cy};--cyt:${onCol(cy)};--cp:${cp};--cpt:${onCol(cp)};--ce:${T.ex};--cet:${onCol(T.ex)}">${t(PSL[r[2]])}</button></td></tr>`).join('')}</tbody></table>`}
 /* ================= payments ================= */
 const PYT=()=>({year:t('pyYear'),term:t('pyTerm'),sub:t('pySub')});
 const payTy=l=>l.ty==='other'?(l.tl||t('pyOther').replace('…','')):(PYT()[l.ty]||'');
-const PSL={y:'pyYes',p:'pyPart',n:'pyNo'};
-const pst=p=>(Number(p.a)>0&&Number(p.p)>=Number(p.a))?'y':(Number(p.p)>0?'p':'n');
-const money=n=>{n=Math.round((Number(n)||0)*100)/100;const q=String(Math.abs(n)).split('.');return(n<0?'-':'')+q[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+(q[1]?'.'+q[1]:'')};
-window.moneyFmt=money;const pcol=l=>({y:l.cy||S.tbl.paid,p:l.cp||S.tbl.part});const payCur=()=>S.pay.find(l=>l.id===S.payCur);
-function payStats(l){const s={y:0,p:0,n:0,due:0,got:0,rem:0};l.ppl.forEach(p=>{s[pst(p)]++;s.due+=Number(p.a)||0;s.got+=Number(p.p)||0;s.rem+=Math.max(0,(Number(p.a)||0)-(Number(p.p)||0))});return s}
+const PSL={y:'pyYes',p:'pyPart',n:'pyNo',e:'pyEx'};
+const todayISO=()=>isoOf(new Date());
+const pSum=p=>(p.pays||[]).reduce((a,x)=>a+(Number(x.a)||0),0);
+function pRecalc(p){p.pays=p.pays||[];p.p=pSum(p);const ds=p.pays.map(x=>x.d).filter(Boolean).sort();p.d=ds.length?ds[ds.length-1]:''}
+const newP=(n,a)=>({id:uid(),n,a:Number(a)||0,p:0,d:'',pays:[],ex:false,note:''});
+const pst=p=>p.ex?'e':(Number(p.a)>0&&Number(p.p)>=Number(p.a))?'y':(Number(p.p)>0?'p':'n');
+const pRem=p=>p.ex?0:Math.max(0,(Number(p.a)||0)-(Number(p.p)||0));
+const isLate=(l,p)=>{if(!l.dl)return false;const k=pst(p);return(k==='n'||k==='p')&&todayISO()>l.dl};
+const money=n=>{n=Math.round((Number(n)||0)*100)/100;const q=String(Math.abs(n)).split('.');return(n<0?'-':'')+q[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(q[1]?'.'+q[1]:'')};
+window.moneyFmt=money;
+const L=x=>'\u2066'+x+'\u2069';
+const pcol=l=>({y:l.cy||S.tbl.paid,p:l.cp||S.tbl.part,e:l.ce||S.tbl.ex});
+const payCur=()=>S.pay.find(l=>l.id===S.payCur);
+S.pay.forEach(l=>{(l.ppl||[]).forEach(p=>{if(!Array.isArray(p.pays)){p.pays=Number(p.p)>0?[{id:uid(),a:Number(p.p),d:p.d||todayISO()}]:[];p.ex=!!p.ex;p.note=p.note||''}});if(!Array.isArray(l.exp))l.exp=[]});
+function payStats(l){const s={y:0,p:0,n:0,e:0,late:0,due:0,got:0,rem:0,exp:0,bal:0};l.ppl.forEach(p=>{s[pst(p)]++;if(isLate(l,p))s.late++;if(!p.ex)s.due+=Number(p.a)||0;s.got+=Number(p.p)||0;s.rem+=pRem(p)});s.exp=(l.exp||[]).reduce((a,x)=>a+(Number(x.a)||0),0);s.bal=s.got-s.exp;return s}
+let PSRCH='';
+const dlTxt=l=>{const d=dayDiff(l.dl,todayISO());return d===0?t('pyToday'):d>0?`${t('pyIn')} ${d} ${t('pyDays')}`:`${t('pyLateSince')} ${-d} ${t('pyDays')}`};
+const pVars=l=>{const c=pcol(l);return `--cy:${c.y};--cp:${c.p};--ce:${c.e};--cyt:${onCol(c.y)};--cpt:${onCol(c.p)};--cet:${onCol(c.e)}`};
+function payRowsHTML(l){
+  const F=S.payF||'all',q=norm(PSRCH);
+  let rows=l.ppl.map((p,i)=>({p,i})).filter(o=>(F==='all'||(F==='late'?isLate(l,o.p):pst(o.p)===F))&&(!q||norm(o.p.n).includes(q)));
+  const so=S.payS||'idx',ord={n:0,p:1,y:2,e:3};
+  if(so==='name')rows.sort((a,b)=>a.p.n.localeCompare(b.p.n,'ar'));else if(so==='status')rows.sort((a,b)=>ord[pst(a.p)]-ord[pst(b.p)]||a.i-b.i);else if(so==='rem')rows.sort((a,b)=>pRem(b.p)-pRem(a.p)||a.i-b.i);
+  if(!rows.length)return `<div class="empty" style="display:block">${t('pyNoRows')}</div>`;
+  return `<table class="tb" style="${pVars(l)}"><thead><tr><th class="n">#</th><th>${t('colName')}</th><th>${t('pyPaid')} / ${t('pyAmt')}</th><th>${t('pyStatus')}</th></tr></thead><tbody>${rows.map(o=>{const p=o.p,k=pst(p),late=isLate(l,p);
+    const sub=late?`<span class="sub lt">${t('pyLate')} · ${t('pyRemain')} ${L(money(pRem(p)))}</span>`:(p.ex&&p.note?`<span class="sub">${esc(p.note)}</span>`:'');
+    const amt=p.ex&&!p.p?t('pyEx'):`${money(p.p)} / ${p.ex?'—':money(p.a)}`;
+    const sm=p.pays.length>1?`<small>${p.pays.length} ${t('pyPay')}</small>`:(p.d&&p.p?`<small>${esc(p.d)}</small>`:'');
+    return `<tr class="r${k}"><td class="n">${o.i+1}</td><td data-a="ppers" data-v="${p.id}">${esc(p.n)}${sub}</td><td class="pm" data-a="ppers" data-v="${p.id}">${amt}${sm}</td><td class="ps2"><button class="py ${k}" data-a="ptog" data-v="${p.id}">${t(PSL[k])}</button></td></tr>`}).join('')}</tbody></table>`}
 function renderPay(){
   const el=$('#payBody');if(!el)return;const l=payCur(),DA=t('pyDA');
   if(!l){S.payCur='';
     el.innerHTML=`<div class="hdr"><b>${t('pyTitle')}</b><button class="btn pri sm" data-a="pnewl">${t('pyNewList')}</button></div>`+
       (S.pay.length?S.pay.map(x=>{const s=payStats(x),pc=s.due?Math.min(100,Math.round(s.got/s.due*100)):0;
-        return `<div class="pcard" data-a="popen" data-v="${x.id}"><div class="ph"><b>${esc(x.n)}</b><span class="tag2">${esc(payTy(x))}</span></div><div class="hint">${x.ppl.length} · ${money(x.a)} ${DA}</div><div class="pbar"><i style="width:${pc}%"></i></div><div class="ps"><span>${s.y} ${t('pyYes')} · ${s.p} ${t('pyPart')} · ${s.n} ${t('pyNo')}</span><span>${money(s.got)} / ${money(s.due)}</span></div></div>`}).join(''):`<div class="empty" style="display:block">${t('pyEmpty')}</div>`);
+        return `<div class="pcard" data-a="popen" data-v="${x.id}"><div class="ph"><b>${esc(x.n)}</b><span class="tag2">${esc(payTy(x))}</span></div><div class="hint">${x.ppl.length} · ${money(x.a)} ${DA}${x.dl?` · ${t('pyDl')} ${L(esc(x.dl))}`:''}</div><div class="pbar"><i style="width:${pc}%"></i></div><div class="ps"><span>${s.y} ${t('pyYes')} · ${s.p} ${t('pyPart')} · ${s.n} ${t('pyNo')}${s.e?` · ${s.e} ${t('pyEx')}`:''}${s.late?` · <b style="color:var(--no)">${s.late} ${t('pyLate')}</b>`:''}</span><span>${money(s.got)} / ${money(s.due)}</span></div></div>`}).join(''):`<div class="empty" style="display:block">${t('pyEmpty')}</div>`);
     return}
-  const s=payStats(l),F=S.payF||'all',rows=l.ppl.map((p,i)=>({p,i})).filter(o=>F==='all'||pst(o.p)===F);
+  const s=payStats(l),F=S.payF||'all',so=S.payS||'idx',hasExp=l.exp.length>0;
   el.innerHTML=`<div class="hdr"><button class="btn sm" data-a="pback">‹ ${t('pyTitle')}</button><button class="btn sm" data-a="pedl">✎ ${t('pyEditL')}</button></div>
-  <h3 style="margin:0 0 4px">${esc(l.n)} <span class="tag2">${esc(payTy(l))}</span></h3><div class="hint" style="margin-bottom:10px">${money(l.a)} ${DA}</div>
-  <div class="ptiles"><div class="pt ok"><small>${t('pyCollected')}</small><b>${money(s.got)} ${DA}</b></div><div class="pt no"><small>${t('pyRemain')}</small><b>${money(s.rem)} ${DA}</b></div></div>
-  <div class="seg" style="margin-bottom:10px">${segHTML([['all',t('pyAll')],['y',t('pyYes')],['p',t('pyPart')],['n',t('pyNo')]],F,'pf')}</div>
-  ${rows.length?`<table class="tb" style="--cy:${pcol(l).y};--cp:${pcol(l).p};--cyt:${onCol(pcol(l).y)};--cpt:${onCol(pcol(l).p)}"><thead><tr><th class="n">#</th><th>${t('colName')}</th><th>${t('pyPaid')} / ${t('pyAmt')}</th><th>${t('pyStatus')}</th></tr></thead><tbody>${rows.map(o=>{const p=o.p,k=pst(p);
-    return `<tr class="r${k}"><td class="n">${o.i+1}</td><td data-a="ppers" data-v="${p.id}">${esc(p.n)}</td><td class="pm" data-a="ppers" data-v="${p.id}">${money(p.p)} / ${money(p.a)}${p.d&&k!=='n'?`<small>${esc(p.d)}</small>`:''}</td><td class="ps2"><button class="py ${k}" data-a="ptog" data-v="${p.id}">${t(PSL[k])}</button></td></tr>`}).join('')}</tbody></table>`:`<div class="empty" style="display:block">${t('pyNoRows')}</div>`}
-  <div class="acts"><button class="btn" data-a="paddp">${t('pyAddP')}</button><button class="btn" data-a="pimp">${t('pyImpBtn')}</button></div>
+  <h3 style="margin:0 0 4px">${esc(l.n)} <span class="tag2">${esc(payTy(l))}</span></h3>
+  <div class="hint" style="margin-bottom:10px">${money(l.a)} ${DA}${l.dl?` · ${t('pyDl')} ${L(esc(l.dl))} <b style="color:${todayISO()>l.dl?'var(--no)':'inherit'}">(${dlTxt(l)})</b>`:''}<br>${t('pyDue')}: ${L(money(s.due))} ${DA}${s.e?` · ${s.e} ${t('pyEx')}`:''}</div>
+  <div class="ptiles" style="grid-template-columns:repeat(${hasExp?3:2},minmax(0,1fr))"><div class="pt ok"><small>${t('pyCollected')}</small><b>${money(s.got)}</b></div><div class="pt no"><small>${t('pyRemain')}</small><b>${money(s.rem)}</b></div>${hasExp?`<div class="pt" style="--tc:var(--acc)"><small>${t('pyBalance')}</small><b>${money(s.bal)}</b></div>`:''}</div>
+  <div class="srow"><input type="text" data-psrch placeholder="${esc(t('pySearch'))}" value="${esc(PSRCH)}"><button class="btn sm" data-a="psort">${t('pySort')}: ${t('pySo_'+so)}</button></div>
+  <div class="chips" style="margin-bottom:10px">${[['all',t('pyAll')],['y',t('pyYes')],['p',t('pyPart')],['n',t('pyNo')],['e',t('pyEx')],['late',`${t('pyLate')} ${s.late}`]].map(([v,x])=>`<button class="chip ${F===v?'on':''}" data-a="pf" data-v="${v}">${x}</button>`).join('')}</div>
+  <div id="payRows">${payRowsHTML(l)}</div>
+  <div class="acts"><button class="btn" data-a="paddp">${t('pyAddP')}</button><button class="btn" data-a="pimp">${t('pyImpBtn')}</button><button class="btn" data-a="pexp">${t('pyExp')}${hasExp?` (${l.exp.length})`:''}</button></div>
   <div class="acts"><button class="btn" data-a="ppdf">PDF</button><button class="btn" data-a="pcopy">${t('copy')}</button><button class="btn" data-a="punp">${t('pyUnpaid')}</button></div>`}
 let PLS=null,PPS=null;
-function syncPL(){const g=i=>$(i)?$(i).value:null;if(!PLS)return;const n=g('#plN');if(n!==null)PLS.n=n;const tl=g('#plT');if(tl!==null)PLS.tl=tl;const a=g('#plA');if(a!==null)PLS.a=a}
+function syncPL(){if(!PLS)return;const g=i=>$(i)?$(i).value:null;const n=g('#plN');if(n!==null)PLS.n=n;const tl=g('#plT');if(tl!==null)PLS.tl=tl;const a=g('#plA');if(a!==null)PLS.a=a;const d=g('#plD');if(d!==null)PLS.dl=d}
+const swRow=(lab,cur,act,key,val)=>`<div class="lbl">${lab}</div><div class="swr">${swHTML(val||cur,act)}<input type="color" value="${val||cur}" data-plc="${key}" aria-label="${t('tbOther')}"><button class="chip ${val?'':'on'}" data-a="${act}" data-v="">${t('pyDefault')}</button></div>`;
 function openPL(){const X=PLS,ed=!!X.id;
   modal(`<h3>${ed?t('pyEditL'):t('pyNewList')}</h3><div class="lbl">${t('pyListName')}</div><input id="plN" type="text" value="${esc(X.n)}">
   <div class="lbl">${t('pyType')}</div><div class="chips">${[['year',t('pyYear')],['term',t('pyTerm')],['sub',t('pySub')],['other',t('pyOther')]].map(([v,l])=>`<button class="chip ${X.ty===v?'on':''}" data-a="pty" data-v="${v}">${esc(l)}</button>`).join('')}</div>
   ${X.ty==='other'?`<input id="plT" type="text" placeholder="${esc(t('pyOtherName'))}" value="${esc(X.tl)}" style="margin-top:8px">`:''}
   <div class="lbl">${t('pyAmtEach')}</div><input id="plA" type="number" inputmode="decimal" min="0" value="${esc(X.a)}">
-  <div class="lbl">${t('tbPaid')}</div><div class="swr">${swHTML(X.cy||S.tbl.paid,'plcy')}<input type="color" value="${X.cy||S.tbl.paid}" data-plc="cy" aria-label="${t('tbOther')}"><button class="chip ${X.cy?'':'on'}" data-a="plcy" data-v="">${t('pyDefault')}</button></div>
-  <div class="lbl">${t('tbPart')}</div><div class="swr">${swHTML(X.cp||S.tbl.part,'plcp')}<input type="color" value="${X.cp||S.tbl.part}" data-plc="cp" aria-label="${t('tbOther')}"><button class="chip ${X.cp?'':'on'}" data-a="plcp" data-v="">${t('pyDefault')}</button></div>
+  <div class="lbl">${t('pyDl')}</div><input id="plD" type="date" value="${esc(X.dl||'')}">
+  <div class="chips" style="margin-top:10px"><button class="chip ${X.pn?'on':''}" data-a="pnt">${X.pn?'✓ ':''}${t('pyPrintNote')}</button></div>
+  ${swRow(t('tbPaid'),S.tbl.paid,'plcy','cy',X.cy)}${swRow(t('tbPart'),S.tbl.part,'plcp','cp',X.cp)}${swRow(t('tbEx'),S.tbl.ex,'plce','ce',X.ce)}
   ${!ed&&S.people.length?`<div class="chips" style="margin-top:12px"><button class="chip ${X.imp?'on':''}" data-a="pimpt">${X.imp?'✓ ':''}${t('pyImport')} (${S.people.length})</button></div>`:''}
-  <div class="acts"><button class="btn pri" data-a="plsave">${t('save')}</button>${ed?`<button class="btn dng" data-a="pdell">${t('pyDelL')}</button>`:''}<button class="btn" data-a="close">${t('cancel')}</button></div>`)}
-function syncPP(){if(!PPS)return;const g=i=>$(i)?$(i).value:null;const n=g('#ppN');if(n!==null)PPS.n=n;const a=g('#ppA');if(a!==null)PPS.a=a;const p=g('#ppP');if(p!==null)PPS.p=p;const d=g('#ppD');if(d!==null)PPS.d=d}
-function openPP(){const X=PPS,k=pst({a:X.a,p:X.p}),rem=Math.max(0,(Number(X.a)||0)-(Number(X.p)||0));
+  <div class="acts"><button class="btn pri" data-a="plsave">${t('save')}</button>${ed?`<button class="btn" data-a="pdup">${t('pyDup')}</button><button class="btn dng" data-a="pdell">${t('pyDelL')}</button>`:''}<button class="btn" data-a="close">${t('cancel')}</button></div>`)}
+const ppFrom=p=>({id:p.id,n:p.n,a:p.a,ex:!!p.ex,note:p.note||'',pays:(p.pays||[]).map(x=>({...x})),p:p.p,d:p.d,na:'',nd:todayISO()});
+function syncPP(){if(!PPS)return;const g=i=>$(i)?$(i).value:null;const n=g('#ppN');if(n!==null)PPS.n=n;const a=g('#ppA');if(a!==null)PPS.a=a;const nt=g('#ppT');if(nt!==null)PPS.note=nt;const na=g('#ppNA');if(na!==null)PPS.na=na;const nd=g('#ppND');if(nd!==null)PPS.nd=nd}
+function openPP(){const X=PPS;X.a=Number(X.a)||0;pRecalc(X);const k=pst(X),rem=pRem(X),DA=t('pyDA');
   modal(`<h3>${t('pyEditL')}</h3><div class="lbl">${t('fullName')}</div><input id="ppN" type="text" value="${esc(X.n)}">
-  <div class="lbl">${t('pyDue')} (${t('pyDA')})</div><input id="ppA" type="number" inputmode="decimal" min="0" value="${esc(X.a)}">
-  <div class="lbl">${t('pyStatus')}</div><div class="seg">${segHTML([['n',t('pyNo')],['p',t('pyPart')],['y',t('pyYes')]],k,'pps')}</div>
-  <div class="lbl">${t('pyPaidAmt')} (${t('pyDA')})</div><input id="ppP" type="number" inputmode="decimal" min="0" value="${esc(X.p)}"><div class="prem">${t('pyRemain')}: ${money(rem)} ${t('pyDA')}</div>
-  <div class="lbl">${t('pyDate')}</div><input id="ppD" type="date" value="${esc(X.d)}">
-  <div class="acts"><button class="btn pri" data-a="ppsave">${t('save')}</button><button class="btn dng" data-a="ppdel">${t('pyDelP')}</button><button class="btn" data-a="close">${t('cancel')}</button></div>`)}
+  <div class="lbl">${t('pyDue')} (${DA})</div><input id="ppA" type="number" inputmode="decimal" min="0" value="${esc(X.a)}">
+  <div class="lbl">${t('pyStatus')}</div><div class="seg">${segHTML([['n',t('pyNo')],['p',t('pyPart')],['y',t('pyYes')],['e',t('pyEx')]],k,'pps')}</div>
+  ${X.ex?`<div class="lbl">${t('pyNote')}</div><input id="ppT" type="text" value="${esc(X.note)}">`:
+  `<div class="lbl">${t('pyPays')}</div>${X.pays.length?`<div class="plist">${X.pays.map(x=>`<div class="prow"><span>${esc(x.d||'')}</span><b>${money(x.a)} ${DA}</b><button class="btn sm dng" data-a="ppdp" data-v="${x.id}" aria-label="x">✕</button></div>`).join('')}</div>`:''}
+  <div class="padd"><input id="ppNA" type="number" inputmode="decimal" min="0" placeholder="${esc(t('pyPaidAmt'))}" value="${esc(X.na)}"><input id="ppND" type="date" value="${esc(X.nd)}"><button class="btn sm" data-a="ppadd">+ ${t('pyPay')}</button></div>
+  <div class="prem">${t('pyPaid')}: ${L(money(X.p))} ${DA} · ${t('pyRemain')}: ${L(money(rem))} ${DA}</div>`}
+  <div class="acts"><button class="btn pri" data-a="ppsave">${t('save')}</button>${X.pays.length&&!X.ex?`<button class="btn" data-a="pprec">${t('pyRecBtn')}</button>`:''}<button class="btn dng" data-a="ppdel">${t('pyDelP')}</button><button class="btn" data-a="close">${t('cancel')}</button></div>`)}
+function openEX(){const l=payCur();if(!l)return;const DA=t('pyDA'),tot=l.exp.reduce((a,x)=>a+(Number(x.a)||0),0);
+  modal(`<h3>${t('pyExp')}</h3>${l.exp.length?`<div class="plist">${l.exp.map(x=>`<div class="prow"><span>${esc(x.n)}<small class="sub">${esc(x.d||'')}</small></span><b>${money(x.a)} ${DA}</b><button class="btn sm dng" data-a="exdel" data-v="${x.id}" aria-label="x">✕</button></div>`).join('')}<div class="prow"><b>${t('pyExpTot')}</b><b>${money(tot)} ${DA}</b></div></div>`:''}
+  <div class="lbl">${t('pyExpName')}</div><input id="exN" type="text"><div class="lbl">${t('pyAmt')} (${DA})</div><input id="exA" type="number" inputmode="decimal" min="0"><div class="lbl">${t('pyDate')}</div><input id="exD" type="date" value="${todayISO()}">
+  <div class="acts"><button class="btn pri" data-a="exadd">+ ${t('pyAddExp')}</button>${l.exp.length?`<button class="btn" data-a="expdf">${t('pyReport')}</button>`:''}<button class="btn" data-a="close">${t('cancel')}</button></div>`)}
 function payEntry(l,raw){
-  const money=raw?(n=>String(Math.round((Number(n)||0)*100)/100)):window.moneyFmt,st=payStats(l),cols=[{k:'n',l:'#'},{k:'nm',l:t('colName')},{k:'amt',l:t('pyAmt')},{k:'pd',l:t('pyPaid')},{k:'st',l:t('pyStatus')}];
-  const rows=l.ppl.map((p,i)=>[String(i+1),p.n,money(p.a),money(p.p),t(PSL[pst(p)])]);
-  rows.push(['',t('pyTotal'),money(st.due),money(st.got),`${st.y}/${l.ppl.length}`]);const pc=pcol(l);
-  return{ts:Date.now(),mode:'pay',title:`${l.n} — ${payTy(l)}`,blocks:[{items:rows.map(r=>r[1]),custom:{cols,rows,tones:[...l.ppl.map(pst),null],cy:pc.y,cp:pc.p}}]}}
-function payTSV(l){const e=payEntry(l,true),T=e.blocks[0].custom;return [e.title,'',T.cols.map(c=>c.l).join('\t'),...T.rows.map(r=>r.join('\t'))].join('\n')}
-function payUnpaidTxt(l){const DA=t('pyDA'),L=l.ppl.filter(p=>pst(p)!=='y'),tot=L.reduce((a,p)=>a+Math.max(0,(Number(p.a)||0)-(Number(p.p)||0)),0);
-  return [`${l.n} — ${t('pyUnpaid')}`,'',...L.map((p,i)=>`${i+1}. ${p.n}\t${money(Math.max(0,(Number(p.a)||0)-(Number(p.p)||0)))} ${DA}`),'',`${t('pyTotal')}: ${money(tot)} ${DA}`].join('\n')}
+  const money=raw?(n=>String(Math.round((Number(n)||0)*100)/100)):window.moneyFmt,st=payStats(l),DA=t('pyDA');
+  const cols=[{k:'n',l:'#'},{k:'nm',l:t('colName')},{k:'amt',l:t('pyAmt')},{k:'pd',l:t('pyPaid')},{k:'st',l:t('pyStatus')}];
+  const rows=l.ppl.map((p,i)=>[String(i+1),p.n+(l.pn&&p.ex&&p.note?` (${p.note})`:''),p.ex?'—':money(p.a),money(p.p),t(PSL[pst(p)])]);
+  rows.push(['',t('pyTotal'),money(st.due),money(st.got),`${st.y}/${l.ppl.length-st.e}`]);const pc=pcol(l);
+  const lines=[`${t('pyCollected')}: ${money(st.got)} ${DA} · ${t('pyRemain')}: ${money(st.rem)} ${DA}${st.e?` · ${t('pyEx')}: ${st.e}`:''}`];
+  if(l.dl)lines.push(`${t('pyDl')}: ${l.dl}`);
+  if(l.exp.length)lines.push(`${t('pyExp')}: ${money(st.exp)} ${DA} · ${t('pyBalance')}: ${money(st.bal)} ${DA}`);
+  return{ts:Date.now(),mode:'pay',title:`${l.n} — ${payTy(l)}`,lines:raw?null:lines,blocks:[{items:rows.map(r=>r[1]),custom:{cols,rows,tones:[...l.ppl.map(pst),null],cy:pc.y,cp:pc.p,ce:pc.e,totalLast:true}}]}}
+function expEntry(l){const st=payStats(l),DA=t('pyDA'),cols=[{k:'n',l:'#'},{k:'nm',l:t('pyExpName')},{k:'pd',l:t('pyDate')},{k:'amt',l:t('pyAmt')}];
+  const rows=l.exp.map((x,i)=>[String(i+1),x.n,x.d||'',money(x.a)]);rows.push(['',t('pyExpTot'),'',money(st.exp)]);
+  return{ts:Date.now(),mode:'pay',title:`${l.n} — ${t('pyBalance')}`,lines:[`${payTy(l)}`,`${t('pyCollected')}: ${money(st.got)} ${DA}`,`${t('pyExp')}: ${money(st.exp)} ${DA}`,`${t('pyBalance')}: ${money(st.bal)} ${DA}`],sigs:[[t('hdrTeacher'),(S.hdr||{}).teacher],[t('hdrDir'),(S.hdr||{}).director]],blocks:[{items:rows.map(r=>r[1]),custom:{cols,rows,totalLast:true}}]}}
+function receiptEntry(l,p){const DA=t('pyDA'),pays=[...p.pays].sort((a,b)=>(a.d||'').localeCompare(b.d||'')),sum=pSum(p),cols=[{k:'n',l:'#'},{k:'nm',l:t('pyDate')},{k:'amt',l:t('pyAmt')}];
+  const rows=pays.map((x,i)=>[String(i+1),x.d||'',money(x.a)]);rows.push(['',t('pyTotal'),money(sum)]);
+  return{ts:Date.now(),mode:'pay',title:t('pyReceipt'),bf:true,lines:[`${t('pyRcvFrom')}: ${p.n}`,`${money(sum)} ${DA} ${t('pyOf')} ${money(p.a)} ${DA} — ${l.n} (${payTy(l)})`,`${t('pyRemain')}: ${money(pRem(p))} ${DA}`],sigs:[[t('hdrTeacher'),(S.hdr||{}).teacher]],blocks:[{items:rows.map(r=>r[1]),custom:{cols,rows,totalLast:true}}]}}
+function payTSV(l){const e=payEntry(l,true),T=e.blocks[0].custom;return [`${l.n} — ${payTy(l)}`,'',T.cols.map(c=>c.l).join('\t'),...T.rows.map(r=>r.join('\t'))].join('\n')}
+function payUnpaidTxt(l){const DA=t('pyDA'),L=l.ppl.filter(p=>pRem(p)>0),tot=L.reduce((a,p)=>a+pRem(p),0);
+  return [`${l.n} — ${t('pyUnpaid')}`+(l.dl?` (${t('pyDl')}: ${l.dl})`:''),'',...L.map((p,i)=>`${i+1}. ${p.n}\t${money(pRem(p))} ${DA}${isLate(l,p)?' ('+t('pyLate')+')':''}`),'',`${t('pyTotal')}: ${money(tot)} ${DA}`].join('\n')}
 
 /* ================= events ================= */
 document.addEventListener('click',async e=>{
@@ -1574,35 +1628,53 @@ document.addEventListener('click',async e=>{
     case'el':EDIT.lv=Number(v);$$('[data-a=el]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));break;
     case'esave':{const p=S.people.find(x=>x.id===EDIT.id);if(p){const n=$('#eN').value.trim();if(n)p.n=n;p.g=EDIT.g;p.s=EDIT.s;p.lv=EDIT.lv;p.pl=EDIT.pl||'';save()}closeModal();renderAll();break}
     case'edel':{snap(t('uPerson'));S.people=S.people.filter(x=>x.id!==EDIT.id);S.drawn=S.drawn.filter(x=>x!==EDIT.id);save();closeModal();renderAll();break}
-    case'popen':S.payCur=v;S.payF='all';save();renderPay();$('main').scrollTop=0;break;
-    case'pback':S.payCur='';save();renderPay();$('main').scrollTop=0;break;
+    case'popen':S.payCur=v;S.payF='all';PSRCH='';save();renderPay();$('main').scrollTop=0;break;
+    case'pback':S.payCur='';PSRCH='';save();renderPay();$('main').scrollTop=0;break;
     case'pf':S.payF=v;save();renderPay();break;
-    case'pnewl':PLS={id:'',n:'',ty:'year',tl:'',a:'',cy:'',cp:'',imp:S.people.length>0};openPL();break;
-    case'pedl':{const l=payCur();if(!l)break;PLS={id:l.id,n:l.n,ty:l.ty,tl:l.tl||'',a:l.a,cy:l.cy||'',cp:l.cp||'',imp:false};openPL();break}
+    case'psort':{const o=['idx','name','status','rem'];S.payS=o[(o.indexOf(S.payS||'idx')+1)%o.length];save();renderPay();break}
+    case'pnewl':PLS={id:'',n:'',ty:'year',tl:'',a:'',dl:'',pn:false,cy:'',cp:'',ce:'',imp:S.people.length>0};openPL();break;
+    case'pedl':{const l=payCur();if(!l)break;PLS={id:l.id,n:l.n,ty:l.ty,tl:l.tl||'',a:l.a,dl:l.dl||'',pn:!!l.pn,cy:l.cy||'',cp:l.cp||'',ce:l.ce||'',imp:false};openPL();break}
     case'pty':syncPL();PLS.ty=v;openPL();break;
     case'pimpt':syncPL();PLS.imp=!PLS.imp;openPL();break;
+    case'pnt':syncPL();PLS.pn=!PLS.pn;openPL();break;
     case'plsave':{syncPL();const X=PLS,n=X.n.trim();if(!n){toast(t('pyNeedName'));break}const a=Math.max(0,Number(X.a)||0);snap(t('uPay'));
-      if(X.id){const l=S.pay.find(q=>q.id===X.id);if(l){if(Number(l.a)!==a)l.ppl.forEach(p=>{if(Number(p.a)===Number(l.a))p.a=a});l.n=n;l.ty=X.ty;l.tl=X.ty==='other'?X.tl.trim():'';l.a=a;l.cy=X.cy||'';l.cp=X.cp||''}}
-      else{const l={id:uid(),n,ty:X.ty,tl:X.ty==='other'?X.tl.trim():'',a,cy:X.cy||'',cp:X.cp||'',ppl:X.imp?S.people.map(p=>({id:uid(),n:p.n,a,p:0,d:''})):[]};S.pay.unshift(l);S.payCur=l.id;S.payF='all'}
+      if(X.id){const l=S.pay.find(q=>q.id===X.id);if(l){if(Number(l.a)!==a)l.ppl.forEach(p=>{if(Number(p.a)===Number(l.a))p.a=a});l.n=n;l.ty=X.ty;l.tl=X.ty==='other'?X.tl.trim():'';l.a=a;l.cy=X.cy||'';l.cp=X.cp||'';l.ce=X.ce||'';l.dl=X.dl||'';l.pn=!!X.pn}}
+      else{const l={id:uid(),n,ty:X.ty,tl:X.ty==='other'?X.tl.trim():'',a,cy:X.cy||'',cp:X.cp||'',ce:X.ce||'',dl:X.dl||'',pn:!!X.pn,exp:[],ppl:X.imp?S.people.map(p=>newP(p.n,a)):[]};S.pay.unshift(l);S.payCur=l.id;S.payF='all'}
       save();closeModal();renderPay();break}
+    case'pdup':{const l=payCur();if(!l)break;snap(t('uPay'));const c={id:uid(),n:`${l.n} (${t('pyCopy')})`,ty:l.ty,tl:l.tl||'',a:l.a,cy:l.cy||'',cp:l.cp||'',ce:l.ce||'',dl:'',pn:!!l.pn,exp:[],ppl:l.ppl.map(p=>({...newP(p.n,p.a),ex:!!p.ex,note:p.note||''}))};
+      S.pay.unshift(c);S.payCur=c.id;S.payF='all';save();closeModal();renderPay();toast(t('pyDuped'));break}
     case'pdell':{const l=payCur();if(!l)break;snap(t('uPay'));S.pay=S.pay.filter(q=>q.id!==l.id);S.payCur='';save();closeModal();renderPay();break}
-    case'ppers':{const l=payCur(),p=l&&l.ppl.find(x=>x.id===v);if(!p)break;PPS={id:p.id,n:p.n,a:p.a,p:p.p,d:p.d||''};openPP();break}
-    case'pps':{syncPP();const X=PPS;X.a=Number(X.a)||0;X.p=Number(X.p)||0;
-      if(v==='y')X.p=X.a;else if(v==='n'){X.p=0;X.d=''}else if(!(X.p>0&&X.p<X.a))X.p=Math.floor(X.a/2);
-      if(v!=='n'&&!X.d)X.d=isoOf(new Date());openPP();break}
-    case'ppsave':{syncPP();const l=payCur(),p=l&&l.ppl.find(x=>x.id===PPS.id);if(!p)break;const n=PPS.n.trim();if(!n){toast(t('pyNeedName'));break}
-      snap(t('uPay'));p.n=n;p.a=Math.max(0,Number(PPS.a)||0);p.p=Math.max(0,Number(PPS.p)||0);p.d=p.p>0?(PPS.d||isoOf(new Date())):'';save();closeModal();renderPay();break}
+    case'ppers':{const l=payCur(),p=l&&l.ppl.find(x=>x.id===v);if(!p)break;PPS=ppFrom(p);openPP();break}
+    case'pps':{syncPP();const X=PPS;X.a=Number(X.a)||0;
+      if(v==='n'){X.ex=false;X.pays=[]}
+      else if(v==='y'){X.ex=false;pRecalc(X);const r=X.a-X.p;if(r>0)X.pays.push({id:uid(),a:r,d:todayISO()})}
+      else if(v==='e')X.ex=true;
+      else X.ex=false;
+      openPP();if(v==='p')setTimeout(()=>{const i=$('#ppNA');if(i)i.focus()},60);break}
+    case'ppadd':{syncPP();const X=PPS,am=Number(X.na);if(!(am>0)){toast(t('pyNeedAmt'));break}X.pays.push({id:uid(),a:am,d:X.nd||todayISO()});X.na='';X.ex=false;openPP();break}
+    case'ppdp':syncPP();PPS.pays=PPS.pays.filter(x=>x.id!==v);openPP();break;
+    case'ppsave':{syncPP();const l=payCur(),p=l&&l.ppl.find(x=>x.id===PPS.id);if(!p)break;const X=PPS,n=X.n.trim();if(!n){toast(t('pyNeedName'));break}
+      if(!X.ex&&Number(X.na)>0)X.pays.push({id:uid(),a:Number(X.na),d:X.nd||todayISO()});
+      snap(t('uPay'));p.n=n;p.a=Math.max(0,Number(X.a)||0);p.ex=!!X.ex;p.note=X.ex?X.note.trim():'';p.pays=X.pays;pRecalc(p);save();closeModal();renderPay();break}
+    case'pprec':{syncPP();const l=payCur();if(l)exportPDF(receiptEntry(l,PPS));break}
     case'ppdel':{const l=payCur();if(!l||!PPS)break;snap(t('uPay'));l.ppl=l.ppl.filter(x=>x.id!==PPS.id);save();closeModal();renderPay();break}
-    case'ptog':{const l=payCur(),p=l&&l.ppl.find(x=>x.id===v);if(!p)break;snap(t('uPay'));
-      if(pst(p)==='y'){p.p=0;p.d=''}else{p.p=Number(p.a)||0;p.d=isoOf(new Date())}save();renderPay();break}
+    case'ptog':{const l=payCur(),p=l&&l.ppl.find(x=>x.id===v);if(!p)break;const k=pst(p);if(k==='e'){PPS=ppFrom(p);openPP();break}
+      snap(t('uPay'));if(k==='y')p.pays=[];else{const r=pRem(p);if(r>0)p.pays.push({id:uid(),a:r,d:todayISO()})}pRecalc(p);save();renderPay();break}
     case'paddp':modal(`<h3>${t('pyAddP')}</h3><div class="lbl">${t('pyAddNames')}</div><textarea id="paT" placeholder="${esc(t('addPh'))}"></textarea><div class="acts"><button class="btn pri" data-a="pasave">${t('add')}</button><button class="btn" data-a="close">${t('cancel')}</button></div>`);break;
     case'pasave':{const l=payCur();if(!l)break;const names=($('#paT').value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!names.length){closeModal();break}
-      snap(t('uPay'));names.forEach(n=>l.ppl.push({id:uid(),n,a:Number(l.a)||0,p:0,d:''}));save();closeModal();renderPay();break}
+      snap(t('uPay'));names.forEach(n=>l.ppl.push(newP(n,l.a)));save();closeModal();renderPay();break}
     case'pimp':{const l=payCur();if(!l)break;const have=new Set(l.ppl.map(p=>norm(p.n))),add=S.people.filter(p=>!have.has(norm(p.n)));
-      if(!add.length){toast(t('pyNothing'));break}snap(t('uPay'));add.forEach(p=>l.ppl.push({id:uid(),n:p.n,a:Number(l.a)||0,p:0,d:''}));save();renderPay();toast(`${t('pyAdded')} ${add.length}`);break}
+      if(!add.length){toast(t('pyNothing'));break}snap(t('uPay'));add.forEach(p=>l.ppl.push(newP(p.n,l.a)));save();renderPay();toast(`${t('pyAdded')} ${add.length}`);break}
+    case'pexp':openEX();break;
+    case'exadd':{const l=payCur();if(!l)break;const n=($('#exN').value||'').trim(),am=Number($('#exA').value);if(!n){toast(t('pyNeedName'));break}if(!(am>0)){toast(t('pyNeedAmt'));break}
+      snap(t('uPay'));l.exp.push({id:uid(),n,a:am,d:$('#exD').value||todayISO()});save();renderPay();openEX();break}
+    case'exdel':{const l=payCur();if(!l)break;snap(t('uPay'));l.exp=l.exp.filter(x=>x.id!==v);save();renderPay();openEX();break}
+    case'expdf':{const l=payCur();if(l)exportPDF(expEntry(l));break}
     case'ppdf':{const l=payCur();if(l)exportPDF(payEntry(l));break}
     case'pcopy':{const l=payCur();if(l)copyText(payTSV(l));break}
     case'punp':{const l=payCur();if(l)copyText(payUnpaidTxt(l));break}
+    case'plce':syncPL();PLS.ce=v;openPL();break;
+    case'tbpe':S.tbl.ex=v;save();renderAll();break;
     case'tbst':S.tbl.st=v;save();renderAll();break;
     case'tbfont':S.tbl.font=v;save();renderAll();break;
     case'tbpc':S.tbl.paid=v;save();renderAll();break;
@@ -1654,6 +1726,7 @@ document.addEventListener('input',e=>{
   const d=e.target.dataset;
   if(d&&d.ei!==undefined&&IMP){IMP.ents[d.ei].n=e.target.value;return}
   if(d&&d.hdr){S.hdr[d.hdr]=e.target.value;save();return}
+  if(d&&d.psrch!==undefined){PSRCH=e.target.value;const l=payCur();const r=$('#payRows');if(l&&r)r.innerHTML=payRowsHTML(l);return}
   if(d&&d.tbc){S.tbl[d.tbc]=e.target.value;save();applyTbl();return}
   if(d&&d.plc&&PLS){PLS[d.plc]=e.target.value;return}
   if(d&&d.pn){const x=S.places.find(q=>q.id===d.pn);if(x){x.n=e.target.value;save()}return}
